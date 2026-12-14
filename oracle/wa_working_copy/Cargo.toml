@@ -1,0 +1,9 @@
+# Packaging scaffold for this release tree (the only newly-written file in this
+# directory; written by the hqc-lean release curation). The hqc-kem/ crate below
+# is a byte-frozen copy of the fidelity-validated working copy that Charon -> Aeneas
+# actually extracted the Reed-Solomon compute core from (the reed_solomon_wa
+# refactor of RustCrypto/KEMs @ 9bcd024f0d18641e967ce1e05e86acad31b4ddaf) — see
+# README.md in this directory for the exact per-file provenance.
+[workspace]
+resolver = "2"
+members = ["hqc-kem"]

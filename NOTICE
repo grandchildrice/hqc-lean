@@ -1,0 +1,41 @@
+hqc-lean — NOTICE
+=================
+
+This repository formalizes deterministic, decoder-local correctness properties of
+the error-correcting-code layer of HQC by extracting the compiled logic of
+third-party source material (Charon -> Aeneas -> Lean 4) and differential-testing
+against an official reference implementation. The third-party material is credited
+below with its exact pinned commits; see ROADMAP.md for what is and is not verified.
+
+1. RustCrypto/KEMs — https://github.com/RustCrypto/KEMs
+   - The `hqc-kem` crate, pinned commit
+     9bcd024f0d18641e967ce1e05e86acad31b4ddaf (v0.1.0-rc.2,
+     "Pure Rust implementation of HQC-KEM as described in FIPS 207").
+   - License: MIT OR Apache-2.0 (dual-licensed, like this repository —
+     see LICENSE-MIT and LICENSE-APACHE in this repository).
+   - Used: source of the extracted Rust logic (the Aeneas extractions under
+     HqcKem/), and the pristine implementation that oracle/ differential-tests
+     against. The extraction of the Reed-Solomon compute core was made from a
+     fidelity-validated working copy of this commit (the `reed_solomon_wa`
+     refactor; 1881 structured+random + 900 injected-error + 9 FFT-slice
+     differential cases, 0 mismatches); that working copy itself ships in
+     oracle/wa_working_copy/. The two Reed-Muller driver-loop fallbacks used by
+     the Contracts 1/2 proofs are hand-written glue fidelity-validated against
+     this crate (768/768); the corresponding workaround tree ships in
+     oracle/rm_fidelity/.
+
+2. pqc-hqc/hqc — https://gitlab.com/pqc-hqc/hqc
+   - The official C reference implementation, pinned commit
+     06567ccbad10580d78dd7863b15d23f41076d57f (tag v5.1.0).
+   - License: the repository's top-level LICENSE file states "This software is
+     released into the public domain", including third-party public-domain
+     Keccak components from PQClean. (Earlier internal drafts of this project's
+     documentation had described it as "MIT"; the pinned tree's own LICENSE is
+     public-domain and this notice states it as the tree does.)
+   - Used: read-only differential oracle (oracle/c_harness/rs_driver.c against
+     src/ref/reed_solomon.c and its dependencies). The reference was never
+     modified.
+
+All remaining content of this repository (the Lean sources under HqcLean/, the
+harness scaffolding under oracle/, and the documentation) is distributed under
+MIT OR Apache-2.0 at your option (see LICENSE).
